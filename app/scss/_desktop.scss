@@ -1,0 +1,448 @@
+@function vw($px-vw, $base-vw: 1920px) {
+    @return ($px-vw * 100vw) / $base-vw
+}
+
+body, html {
+    background: #fff;
+    @include defaultFont;
+
+    p, li, a {
+        font-size: 1.2rem;
+    }
+}
+
+
+@mixin text($fz, $col, $lh: normal, $fw: normal) {
+    font-size: $fz;
+    color: $col;
+    line-height: $lh;
+    font-weight: $fw;
+}
+
+
+@mixin mask($url) {
+    mask-image: $url;
+    mask-position: center center;
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+}
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    max-width: 73rem;
+    padding: 0 1rem;
+}
+
+.subttl {
+    @include text(2.3rem, $main-color, 1.2, 350);
+
+    strong {
+        font-weight: 700;
+    }
+}
+
+.ttl {
+    @include text(3rem, $text, 1.2, 400);
+
+    strong {
+        font-weight: bold;
+    }
+}
+
+
+.btns {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+
+}
+
+
+//mosaic
+
+:root {
+    --gap: 2rem;
+    --col-w: 16rem;
+    --card-r: .9rem;
+
+    --panel-dur: 800ms;
+    --panel-ease: cubic-bezier(.34, .04, .98, .97);
+
+    /* Параметри reveal-анімації карток */
+    --reveal-dur: 480ms;
+    --reveal-opacity-dur: 320ms;
+    --reveal-ease: cubic-bezier(.2, .7, .2, 1);
+    --reveal-scale-from: .85;
+}
+
+.mosaic {
+    position: relative;
+    height: 100vh;
+    min-height: 560px;
+    background: #f5f6ee;
+    overflow: hidden;
+
+    &__viewport {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        touch-action: none;
+        cursor: grab;
+        user-select: none;
+        transition: transform var(--panel-dur) var(--panel-ease);
+        will-change: transform;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+
+    &__plane {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) translate3d(0, 0, 0);
+        will-change: transform;
+    }
+
+    &__content {
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        grid-auto-flow: column;
+        grid-auto-columns: var(--col-w);
+        gap: var(--gap);
+        padding: var(--gap);
+        transform: scale(1);
+        transform-origin: center;
+        will-change: transform;
+        flex-shrink: 0;
+    }
+
+    &.is-panel .mosaic__viewport {
+        transform: translateX(20%);
+    }
+
+    &.is-panel .mosaic__flylayer {
+        transform: translateX(60%);
+    }
+
+    &.is-panel .mosaic__ui {
+        transform: translateX(60%);
+    }
+}
+
+
+.col {
+    width: var(--col-w);
+    display: grid;
+    gap: var(--gap);
+
+    &:nth-child(even) {
+        margin-top: 10rem;
+    }
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--card-r);
+    aspect-ratio: 1/1;
+
+    img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+
+        opacity: 0;
+        transform: scale(var(--reveal-scale-from));
+        transform-origin: center center;
+        transition: all 0.5s ease;
+        filter: drop-shadow(0.2rem 0.3rem 0.3rem rgba(0, 0, 0, 0.3));
+    }
+
+    &._seen {
+        img {
+            opacity: 1;
+            transform: scale(1);
+            transition-delay: 0.3s;
+        }
+
+        &:hover {
+            img {
+                scale: 1.1;
+                transition-delay: 0s;
+            }
+        }
+
+        &.is-active {
+            img {
+                opacity: 0;
+                transition: all 0.1s linear;
+                transition-delay: 0s;
+            }
+        }
+    }
+}
+
+
+.mosaic__flylayer {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    transition: transform var(--panel-dur) var(--panel-ease);
+    will-change: transform;
+}
+
+/* Name bubble */
+.mosaic__name {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.5rem;
+    background: rgba(17, 17, 17, .92);
+    color: #fff;
+    @include text(0.7rem, #fff, 1.25, 400);
+    white-space: nowrap;
+    transform: translate(0.7rem, 0.7rem);
+    opacity: 0;
+    transition: opacity .12s;
+}
+
+.mosaic__name._show {
+    opacity: 1;
+}
+
+/* Panel */
+.mosaic__panel {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 60%;
+    min-width: 14rem;
+    max-width: 59rem;
+    background: #fff;
+    z-index: 3;
+    transform: translateX(-104%);
+    transition: transform var(--panel-dur) var(--panel-ease);
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
+    border-right: 1px solid $main-color;
+}
+
+.mosaic.is-panel .mosaic__panel {
+    transform: translateX(0);
+}
+
+.mosaic__panel-close {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    z-index: 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: $main-color;
+    color: #fff;
+    @include text(1.2rem, #fff, 1, 300);
+    cursor: pointer;
+    transform: translate(50%, -50%);
+    transition: all 0.4s ease-in-out;
+    border: 0.1rem solid $main-color;
+
+    &:hover {
+        background: #fff;
+        color: $main-color;
+    }
+}
+
+.mosaic__panel-img {
+    width: 100%;
+
+    img {
+        width: 100%;
+        filter: drop-shadow(0.2rem 0.3rem 0.3rem rgba(0, 0, 0, 0.3));
+    }
+
+    &-wrap {
+        width: 100%;
+        display: flex;
+        height: auto;
+        padding: 0 4rem 4rem;
+    }
+}
+
+.mosaic__panel-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity .001s linear; /* показ у момент прильоту клона */
+    opacity: 0;
+}
+
+.mosaic__panel-body {
+    width: 100%;
+    flex: 1;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+
+    &-inner {
+        width: 100%;
+        height: 100vh;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 8.4rem 6rem 0;
+    }
+
+    .txt {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1.4rem;
+
+        span {
+            text-align: center;
+            @include text(2.8rem, $main-color, 1.4, 300);
+        }
+
+        p {
+            text-align: center;
+            @include text(1.5rem, $main-color, 1.4, 300);
+            margin-bottom: 2.2rem;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            strong {
+                font-weight: 700;
+            }
+        }
+    }
+}
+
+.mosaic__panel-title {
+    width: 100%;
+    @include text(3.5rem, $main-color, 1.2, 700);
+    text-align: center;
+    display: inline-block;
+    margin-bottom: 2.9rem;
+}
+
+.mosaic__panel-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    font: 600 14px/1 system-ui;
+}
+
+/* UI */
+.mosaic__ui {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    transition: transform var(--panel-dur) var(--panel-ease);
+
+    p {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        white-space: nowrap;
+        gap: 0.5rem;
+        @include text(1rem, $main-color, 1.2, 400);
+
+        &::before {
+            width: 1rem;
+            height: 1rem;
+            display: inline-block;
+            content: '';
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="13" height="14" viewBox="0 0 13 14" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.475 6.68167C12.5594 6.76606 12.6068 6.88052 12.6068 6.99987C12.6068 7.11922 12.5594 7.23368 12.475 7.31807L10.6465 9.1465C10.5622 9.23089 10.4477 9.2783 10.3283 9.2783C10.209 9.2783 10.0945 9.23089 10.0101 9.1465C9.92576 9.0621 9.87835 8.94765 9.87835 8.8283C9.87835 8.70895 9.92576 8.59449 10.0101 8.5101L11.0707 7.44959H1.92918L2.98969 8.5101C3.07408 8.59449 3.12149 8.70895 3.12149 8.8283C3.12149 8.94765 3.07408 9.0621 2.98969 9.1465C2.9053 9.23089 2.79084 9.2783 2.67149 9.2783C2.55215 9.2783 2.43769 9.23089 2.3533 9.1465L0.524869 7.31807C0.440477 7.23368 0.393066 7.11922 0.393066 6.99987C0.393066 6.88052 0.440477 6.76606 0.524868 6.68167L2.3533 4.85325C2.39508 4.81146 2.44469 4.77831 2.49929 4.7557C2.55388 4.73308 2.6124 4.72144 2.67149 4.72144C2.73059 4.72144 2.7891 4.73308 2.8437 4.7557C2.8983 4.77831 2.94791 4.81146 2.98969 4.85325C3.03148 4.89503 3.06463 4.94464 3.08724 4.99924C3.10985 5.05383 3.12149 5.11235 3.12149 5.17144C3.12149 5.23054 3.10985 5.28906 3.08724 5.34365C3.06462 5.39825 3.03148 5.44786 2.98969 5.48964L1.92918 6.55015H11.0707L10.0101 5.48964C9.92576 5.40525 9.87835 5.29079 9.87835 5.17144C9.87835 5.0521 9.92576 4.93764 10.0101 4.85325C10.0945 4.76885 10.209 4.72144 10.3283 4.72144C10.4477 4.72144 10.5622 4.76885 10.6465 4.85325L12.475 6.68167Z" fill="%23222222"/><path fill-rule="evenodd" clip-rule="evenodd" d="M6.18192 1.02487C6.26631 0.940477 6.38077 0.893066 6.50012 0.893066C6.61946 0.893066 6.73392 0.940477 6.81831 1.02487L8.64674 2.8533C8.73113 2.93769 8.77854 3.05215 8.77854 3.17149C8.77854 3.29084 8.73113 3.4053 8.64674 3.48969C8.56235 3.57408 8.44789 3.62149 8.32854 3.62149C8.2092 3.62149 8.09474 3.57408 8.01034 3.48969L6.94984 2.42918V11.5707L8.01034 10.5101C8.09474 10.4258 8.2092 10.3783 8.32854 10.3783C8.44789 10.3783 8.56235 10.4258 8.64674 10.5101C8.73113 10.5945 8.77854 10.709 8.77854 10.8283C8.77854 10.9477 8.73113 11.0622 8.64674 11.1465L6.81831 12.975C6.73392 13.0594 6.61946 13.1068 6.50012 13.1068C6.38077 13.1068 6.26631 13.0594 6.18192 12.975L4.35349 11.1465C4.3117 11.1048 4.27856 11.0552 4.25594 11.0006C4.23333 10.946 4.22169 10.8874 4.22169 10.8283C4.22169 10.7693 4.23333 10.7107 4.25594 10.6561C4.27856 10.6015 4.3117 10.5519 4.35349 10.5101C4.39528 10.4684 4.44488 10.4352 4.49948 10.4126C4.55408 10.39 4.61259 10.3783 4.67169 10.3783C4.73078 10.3783 4.7893 10.39 4.8439 10.4126C4.89849 10.4352 4.9481 10.4684 4.98989 10.5101L6.0504 11.5707V2.42918L4.98989 3.48969C4.9055 3.57408 4.79104 3.62149 4.67169 3.62149C4.55234 3.62149 4.43788 3.57408 4.35349 3.48969C4.2691 3.4053 4.22169 3.29084 4.22169 3.17149C4.22169 3.05215 4.2691 2.93769 4.35349 2.8533L6.18192 1.02487Z" fill="%23222222"/></svg>');
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            background-position: center center;
+        }
+    }
+
+}
+
+.btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50% !important;
+    background: #fff;
+    border: 1px solid #a1a19c;
+    color: $main-color;
+    @include text(1.2rem, $main-color, 1.2, 400);
+    transition: all 0.4s ease-in-out;
+    &:hover {
+        background: #a1a19c;
+    }
+    &.is-disabled {
+        opacity: 0.35;
+        pointer-events: none;
+        cursor: default;
+        transform: none !important;
+    }
+}
+
+
+
+/* Блокування інтеракцій під час анімації/панелі */
+.mosaic.is-animating .mosaic__viewport,
+.mosaic.is-panel .mosaic__viewport,
+.mosaic.is-animating .mosaic__ui,
+.mosaic.is-panel .mosaic__ui {
+    pointer-events: none;
+    cursor: default;
+}
+
+/* Літаючий клон — translate + width/height (без scale) + fade */
+.mosaic__fly {
+    position: absolute;
+    left: 0;
+    top: 0;
+    will-change: transform, width, height, opacity, filter;
+    width: 0;
+    height: 0;
+    border-radius: var(--card-r, 18px);
+    pointer-events: none;
+    object-fit: cover;
+    filter: drop-shadow(0.2rem 0.3rem 0.3rem rgba(0, 0, 0, 0.3));
+    opacity: 1;
+}
+
+@media(max-width: 860px) {
+    .mosaic__panel {
+        width: 92%;
+    }
+    .mosaic.is-panel .mosaic__viewport,
+    .mosaic.is-panel .mosaic__flylayer,
+    .mosaic.is-panel .mosaic__ui {
+        transform: translateX(92%);
+    }
+}

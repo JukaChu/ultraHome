@@ -1,0 +1,256 @@
+.car-variants {
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    gap: 40px;
+    margin: 40px 0
+}
+
+.car-variants__top {
+    width: 100%;
+    height: 0;
+    padding-top: 52%;
+    position: relative
+}
+
+.car-variants__tab {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out;
+    opacity: 0;
+    pointer-events: none
+}
+
+.car-variants__tab.active {
+    opacity: 1;
+    pointer-events: auto
+}
+
+.car-variants__slider {
+    width: 100%;
+    position: relative;
+    padding: 0 80px;
+    height: 100%
+}
+
+.car-variants__slider.slick-carousel {
+    margin: 0
+}
+
+.car-variants__slider.slick-carousel .slick-prev {
+    left: 0
+}
+
+.car-variants__slider.slick-carousel .slick-next {
+    right: 0
+}
+
+.car-variants__slides {
+    width: 100%;
+    height: 100%
+}
+
+.car-variants__slides .sld {
+    width: 100%;
+    height: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    padding: 0
+}
+
+.car-variants__slides .sld .im {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #e9e9e9;
+    border-radius: 16px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none
+}
+
+.car-variants__slides .sld .im iframe, .car-variants__slides .sld .im img, .car-variants__slides .sld .im video {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover
+}
+
+.car-variants__slides .slick-list {
+    width: 100%;
+    height: 100%
+}
+
+.car-variants__slides .slick-track {
+    height: 100%;
+    width: 100%
+}
+
+.car-variants__bot {
+    width: 100%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: stretch;
+    -ms-flex-align: stretch;
+    align-items: stretch;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    gap: 20px;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap
+}
+
+.car-variants__btn {
+    width: calc(16.6666666667% - 16.6666666667px);
+    padding: 5px 12px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out;
+    background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0);
+    border-radius: 16px;
+    -webkit-box-shadow: none;
+    box-shadow: none
+}
+
+.car-variants__btn .clr {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 1px solid #060b1f;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out
+}
+
+.car-variants__btn p {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 300;
+    color: #060b1f;
+    -webkit-transition: all .4s ease-in-out;
+    transition: all .4s ease-in-out
+}
+
+.car-variants__btn.active .clr, .car-variants__btn:hover .clr {
+    border-color: #52b334
+}
+
+.car-variants__btn.active p, .car-variants__btn:hover p {
+    font-weight: 400
+}
+
+.car-variants__btn.active p {
+    font-weight: 400
+}
+
+.car-variants__btn:hover {
+    -webkit-box-shadow: 0 6px 24px 0 rgba(0, 0, 0, .05);
+    box-shadow: 0 6px 24px 0 rgba(0, 0, 0, .05)
+}
+
+@media screen and (max-width: 1050px) {
+    .car-variants {
+        gap: 20px
+    }
+
+    .car-variants__slider {
+        padding: 0 50px
+    }
+
+    .car-variants__bot {
+        gap: 6px
+    }
+
+    .car-variants__btn {
+        width: calc(16.6666666667% - 5px)
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .car-variants {
+        gap: 20px
+    }
+
+    .car-variants__slider {
+        padding: 0 50px
+    }
+
+    .car-variants__bot {
+        gap: 4px
+    }
+
+    .car-variants__btn {
+        width: calc(16.6666666667% - 3.3333333333px);
+        padding: 5px;
+        gap: 5px
+    }
+
+    .car-variants__btn p {
+        font-size: 14px
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .resizer {
+        padding: 0 15px
+    }
+
+    .car-variants {
+        gap: 10px
+    }
+
+    .car-variants__slider {
+        padding: 0 45px
+    }
+
+    .car-variants__bot {
+        gap: 5px
+    }
+
+    .car-variants__btn {
+        width: calc(25% - 3.75px);
+        padding: 4px;
+        gap: 5px
+    }
+
+    .car-variants__btn p {
+        font-size: 12px
+    }
+}
